@@ -2,33 +2,33 @@
 > insituTools.py extract --help
 ```
 
-```
-NAME
+<pre>
+<b>NAME</b>
     insituTools.py extract - Foreground extraction.
 
-SYNOPSIS
-    insituTools.py extract INPUTIMAGE OUTPUTMASK <flags>
+<b>SYNOPSIS</b>
+    insituTools.py extract <u>INPUTIMAGE</u> <u>OUTPUTMASK</u> &lt;flags&gt;
 
-DESCRIPTION
+<b>DESCRIPTION</b>
     | Extract the foreground area based the
     | local standard deviation of the image.
 
-POSITIONAL ARGUMENTS
-    INPUTIMAGE
+<b>POSITIONAL ARGUMENTS</b>
+    <b><u>INPUTIMAGE</u></b>
         The path to the input image.
-    OUTPUTMASK
+    <b><u>OUTPUTMASK</u></b>
         The path to the output mask.
 
-FLAGS
-    --outputImage=OUTPUTIMAGE
+<b>FLAGS</b>
+    --outputImage=<u>OUTPUTIMAGE</u>
         The path to the output image. No image will be generated if omitted.
-    --filterSize=FILTERSIZE
+    --filterSize=<u>FILTERSIZE</u>
         An integer specifying the size of the filter that calculates local standard deviation. Defaults to 3.
-    --threshold=THRESHOLD
+    --threshold=<u>THRESHOLD</u>
         A float determine the minimum foreground standard deviation. Defaults to 3.0.
-    --grayscale=GRAYSCALE
+    --grayscale=<u>GRAYSCALE</u>
         Read the input image as grayscale, which can save some computational resource.
 
-NOTES
+<b>NOTES</b>
     You can also use flags syntax for POSITIONAL ARGUMENTS
-```
+</pre>
