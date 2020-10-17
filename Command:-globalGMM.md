@@ -1,5 +1,8 @@
 This step is described with detail in the [paper](https://dl.acm.org/doi/10.1145/974614.974636), which combines expectation algorithm and Gaussian mixture model fitting. We use `sklearn.mixture.GaussianMixture` by feeding the foreground pixels reshaped to 1D. This step outputs the labeled mask and corresponding intensity Gaussian kernel means, separating the image pixels into several expression levels.
 
+Note that This step considers only grayscale images. If a color image is provided, it will be read as grayscale anyway.
+
+Also, this algorithm considers the signal intensity as darkness. When applied to fluorescent images for example, the algorithm should be adjusted, or the image should be inverted.
 ```
 > insituTools.py globalGMM --help
 ```
