@@ -13,7 +13,7 @@ Scoring strategies are described with detail in the [paper](https://dl.acm.org/d
 
 * It is likely, mentioned by the paper, that the registration step can invert an image, so there are actually 4 orientations for each pair of images. The paper approaches this issue by taking the largest score of the four, defining as the orientation invariant score. We let the user to make the decision whether to consider the orientations, which will certainly quadruple the computation. Note that the highest hybrid score is not the product of the highest global and highest local scores, but the highest product for two, so this approach also quadruple memory usage.
 
-* This is definitely the most computationally intensive step.
+* This is definitely the most computationally intensive step. To reduce storage consumption, the specification of `--zeroCutoff` will tell the program to make the score table a sparse matrix by treating all figures lower than `--zeroCutoff` as zero.
 
 ```
 > insituTools.py score -- --help
@@ -42,6 +42,8 @@ Scoring strategies are described with detail in the [paper](https://dl.acm.org/d
     --reference=<u>REFERENCE</u>
         A list of integers that specify the indices of the input images to be treated as references, that is, the comparison will be performed between the reference group and non-reference group. The indices should range from 0 to n
 -1. When omitted, pairwise comparison will be performed, and a matrix will be generated. The input should be like n0,n1,n2,...
+    --zeroCutoff=<u>ZEROCUTOFF</u>
+        A float that makes all figures smaller than it zero in the score table to make way for sparse matrix generation. When omitted, the output table will not be turned to a sparse one.
     --silent=<u>SILENT</u>
         No standard IO output, otherwise the scores will be printed. But note that when outputCSV is omitted, scores will be printed anyway.
 </pre>
