@@ -3,6 +3,9 @@ This step is described with detail in the [paper](https://dl.acm.org/doi/10.1145
 Note that This step considers only grayscale images. If a color image is provided, it will be read as grayscale anyway.
 
 Also, this algorithm considers the signal intensity as darkness. When applied to fluorescent images for example, the algorithm should be adjusted, or the image should be inverted.
+
+Since the model parameters are randomly initiated, it is likely that the result doesn't converge. Don't worry about the inconsistency across different trials, because the random seed is set to 123.
+
 ```
 > insituTools.py globalGMM --help
 ```
