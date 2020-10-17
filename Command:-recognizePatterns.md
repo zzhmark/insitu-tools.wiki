@@ -2,50 +2,50 @@
 > insituTools.py recognizePatterns --help
 ```
 
-```
-NAME
+<pre>
+<b>NAME</b>
     insituTools.py recognizePatterns - Recognize patterns from the raw image.
 
-SYNOPSIS
-    insituTools.py recognizePatterns INPUTIMAGE <flags>
+<b>SYNOPSIS</b>
+    insituTools.py recognizePatterns <u>INPUTIMAGE</u> &lt;flags&gt;
 
-DESCRIPTION
+<b>DESCRIPTION</b>
     | This command merges all image processing steps.
 
-POSITIONAL ARGUMENTS
-    INPUTIMAGE
+<b>POSITIONAL ARGUMENTS</b>
+    <b><u>INPUTIMAGE</u></b>
         The path to the input image.
 
-FLAGS
-    --outputDirectory=OUTPUTDIRECTORY
+<b>FLAGS</b>
+    --outputDirectory=<u>OUTPUTDIRECTORY</u>
         The path to the directory to store all the output files. Duplicated files will be overwritten.
-    --name=NAME
+    --name=<u>NAME</u>
         The mutual basename prefix for each output file. if omitted, the prefix will be the basename of the input image.
-    --filterSize=FILTERSIZE
+    --filterSize=<u>FILTERSIZE</u>
         An integer specifying the size of the filter that calculates local standard deviation. Defaults to 3.
-    --threshold=THRESHOLD
+    --threshold=<u>THRESHOLD</u>
         A float determine the minimum foreground standard deviation. Defaults to 3.0.
-    --targetSize=TARGETSIZE
+    --targetSize=<u>TARGETSIZE</u>
         A pair of integers that specifies the width and height of the registered image and mask before down sampling if has. When omitted, no resizing will be performed. The input style should be like WIDTH,HEIGHT
-    --downSampleFactor=DOWNSAMPLEFACTOR
+    --downSampleFactor=<u>DOWNSAMPLEFACTOR</u>
         An integer that specifies the side length of the local patch that is used to pool the image and mask. When omitted, no down sampling will be performed.
-    --numberOfGlobalKernels=NUMBEROFGLOBALKERNELS
+    --numberOfGlobalKernels=<u>NUMBEROFGLOBALKERNELS</u>
         The number of Gaussian mixture kernels for each iteration during expectation maximization. Note that if the number of kernels exceeds that of the sample pixels, the latter will take the place.
-    --limitOfLocalKernels=LIMITOFLOCALKERNELS
+    --limitOfLocalKernels=<u>LIMITOFLOCALKERNELS</u>
         The upper limit of the number of Gaussian mixture kernels for the adaptive Bayesian algorithm. Note that if the limit exceeds that of the sample pixels, the latter will take the place.
-    --noRotation=NOROTATION
+    --noRotation=<u>NOROTATION</u>
         Skip rotation, which can save some computational resource when rotation is already performed.
-    --noIntensityRescale=NOINTENSITYRESCALE
+    --noIntensityRescale=<u>NOINTENSITYRESCALE</u>
         Leave the intensity distribution as original.
-    --noRectification=NORECTIFICATION
+    --noRectification=<u>NORECTIFICATION</u>
         Color image will be converted to grayscale using the default algorithm in OpenCV.
-    --grayscale=GRAYSCALE
+    --grayscale=<u>GRAYSCALE</u>
         Read the input image as grayscale, which can save some computational resource.
-    --saveImage=SAVEIMAGE
+    --saveImage=<u>SAVEIMAGE</u>
         Generate and save the image for each step. By default, no images are generated to save computational resources.
-    --noRemoveBackGround=NOREMOVEBACKGROUND
+    --noRemoveBackGround=<u>NOREMOVEBACKGROUND</u>
         In the extraction step, the background of the image will not be turned to white.
 
-NOTES
+<b>NOTES</b>
     You can also use flags syntax for POSITIONAL ARGUMENTS
-```
+</pre>
