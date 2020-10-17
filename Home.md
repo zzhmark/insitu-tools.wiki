@@ -2,7 +2,7 @@
 
 # Usages
 
-There are 7 sub-commands:
+There are 6 sub-commands:
 
 | Command     | Description |
 |:-----------:|-------------|
