@@ -1,8 +1,8 @@
 This command composites all image processing steps into one, along with their input parameters.
 
-While other steps can turn off image generation by omitting image output path, this one requires a `saveImage` flag explicitly to generate images.
+While other steps can turn off image generation by omitting image output path, this one requires a `--saveImage` flag explicitly to generate images.
 
-There is a unique option, `noRemoveBackground` for the extraction step. Removing background means setting the background to white. When disenabled, the following step, that is, registration, will take the input image directly.
+There is a unique flag, `--noRemoveBackground`, for the extraction step. Removing background means setting the background to white. When disenabled, the following step, that is, registration, will take the input image directly.
 
 ```
 > insituTools.py recognizePatterns --help
