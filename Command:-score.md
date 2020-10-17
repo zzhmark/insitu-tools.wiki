@@ -1,3 +1,20 @@
+Scoring strategies are described with detail in the [paper](https://dl.acm.org/doi/10.1145/974614.974636), outputting the hybrid score for each image pair. There are some facts worth knowing before use:
+
+* There are 2 modes directed by whether specifying the `--reference` argument. Providing `--reference` will determine the columns for the output score table. Otherwise scoring will be performed pairwise and may generate a huge table.
+
+* Global scoring uses `sklearn.metrics.normalized_mutual_info_score`. It should be fed with a sequence of samples, so the image pixels are reshaped to 1D, which keeps the spatial information as the registered pixels are bound to match each other across images. However, there is foreground/background problem, as the global step will never label all the foreground pixels. The paper fail to suggest how this problem should be approached, so we test these 3 conditions: 
+  1. Take the union of the globally labeled regions of both samples.
+  2. Take the union of the foreground regions of both samples.
+  3. Take all pixels.
+
+  We found that condition 2 makes the best score, and appears explainable, so it is implemented here.
+
+* Local scoring can outputs a figure whose upper limit can be less or greater than one, so it needs normalization, which is based on the self matching score that is always the greatest local score. Yet, self matching scores for different images are also different, and they are also affected by input parameters. As such, the comparison across different normalizations are meaningless.
+
+* It is likely, mentioned by the paper, that the registration step can invert an image, so there are actually 4 orientations for each pair of images. The paper approaches this issue by taking the largest score of the four, defining as the orientation invariant score. We let the user to make the decision whether to consider the orientations, which will certainly quadruple the computation. Note that the highest hybrid score is not the product of the highest global and highest local scores, but the highest product for two, so this approach also quadruple memory usage.
+
+* This is definitely the most computationally intensive step.
+
 ```
 > insituTools.py score -- --help
 ```
