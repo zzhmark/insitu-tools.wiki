@@ -2,34 +2,34 @@
 > insituTools.py globalGMM --help
 ```
 
-```
-NAME
+<pre>
+<b>NAME</b>
     insituTools.py globalGMM - Global Gaussian mixture model fitting.
 
-SYNOPSIS
-    insituTools.py globalGMM INPUTIMAGE INPUTMASK OUTPUTLABEL OUTPUTLEVELS <flags>
+<b>SYNOPSIS</b>
+    insituTools.py globalGMM <u>INPUTIMAGE</u> <u>INPUTMASK</u> <u>OUTPUTLABEL</u> <u>OUTPUTLEVELS</u> &lt;flags&gt;
 
-DESCRIPTION
+<b>DESCRIPTION</b>
     | Apply the GMM decomposition globally to segment
     | the foreground. It uses EM method to adaptively
     | cluster the pixels based on their intensity.
 
-POSITIONAL ARGUMENTS
-    INPUTIMAGE
+<b>POSITIONAL ARGUMENTS</b>
+    <u><b>INPUTIMAGE</b></u>
         The path to the input image， read as grayscale.
-    INPUTMASK
+    <u><b>INPUTMASK</b></u>
         The path to the input mask.
-    OUTPUTLABEL
+    <u><b>OUTPUTLABEL</b></u>
         The path to the output label file.
-    OUTPUTLEVELS
+    <u><b>OUTPUTLEVELS</b></u>
         The path to the file to keep the globally generated levels.
 
-FLAGS
-    --outputImage=OUTPUTIMAGE
+<b>FLAGS</b>
+    --outputImage=<u>OUTPUTIMAGE</u>
         The path to the output image. No image will be generated if omitted.
-    --numberOfGlobalKernels=NUMBEROFGLOBALKERNELS
+    --numberOfGlobalKernels=<u>NUMBEROFGLOBALKERNELS</u>
         The number of Gaussian mixture kernels for each iteration during expectation maximization. Note that if the number of kernels exceeds that of the sample pixels, the latter will take the place.
 
-NOTES
+<b>NOTES</b>
     You can also use flags syntax for POSITIONAL ARGUMENTS
-```
+</pre>
