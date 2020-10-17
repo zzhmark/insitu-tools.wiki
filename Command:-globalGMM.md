@@ -1,4 +1,4 @@
-This step is described with detail in the [paper](https://dl.acm.org/doi/10.1145/974614.974636), which combines expectation algorithm and Gaussian mixture model fitting. We use the model in `sklearn` by feeding the foreground pixels reshaped to 1D. This step outputs the labeled mask and corresponding intensity Gaussian kernel means, separating the image pixels into several expression levels.
+This step is described with detail in the [paper](https://dl.acm.org/doi/10.1145/974614.974636), which combines expectation algorithm and Gaussian mixture model fitting. We use `sklearn.mixture.GaussianMixture` by feeding the foreground pixels reshaped to 1D. This step outputs the labeled mask and corresponding intensity Gaussian kernel means, separating the image pixels into several expression levels.
 
 ```
 > insituTools.py globalGMM --help
