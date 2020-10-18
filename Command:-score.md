@@ -27,7 +27,7 @@ Scoring strategies are described with detail in the [paper](https://dl.acm.org/d
     insituTools.py score - Give scores of processed image labels.
 
 <b>SYNOPSIS</b>
-    insituTools.py score &lt;flags&gt; [<u>INPUTIMAGES</u>]...
+    insituTools.py score &lt;flags&gt; [<u>INPUTPREFIXES</u>]...
 
 <b>DESCRIPTION</b>
     | Comparison is done based on globalGMM and localGMM segmentation results.
@@ -37,8 +37,8 @@ Scoring strategies are described with detail in the [paper](https://dl.acm.org/d
     | Finally, a hybrid score is calculated as the product of the global and local score.
 
 <b>POSITIONAL ARGUMENTS</b>
-    <u><b>INPUTIMAGES</b></u>
-        A series of file path to the input images separated by whitespace.
+    <u><b>INPUTPREFIXES</b></u>
+        A series of file path prefixes, which includes the directory and the basename to the input labels and levels separated by whitespace. Files for each sample should include a global label file, a local label file and a local levels file.
 
 <b>FLAGS</b>
     --maskSuffix=<u>MASKSUFFIX</u>
