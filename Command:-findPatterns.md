@@ -5,7 +5,7 @@ While other steps can turn off image generation by omitting image output path, t
 There is a unique flag, `--noRemoveBackground`, for the extraction step. Removing background means setting the background to white. When disenabled, the following step, that is, registration, will take the input image directly.
 
 ```
-> insituTools.py recognizePatterns --help
+> insituTools.py findPatterns --help
 ```
 
 <pre>
