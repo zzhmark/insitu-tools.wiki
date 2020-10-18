@@ -10,10 +10,10 @@ There is a unique flag, `--noRemoveBackground`, for the extraction step. Removin
 
 <pre>
 <b>NAME</b>
-    insituTools.py recognizePatterns - Recognize patterns from the raw image.
+    insituTools.py findPatterns - Recognize patterns from the raw image.
 
 <b>SYNOPSIS</b>
-    insituTools.py recognizePatterns <u>INPUTIMAGE</u> &lt;flags&gt;
+    insituTools.py findPatterns <u>INPUTIMAGE</u> &lt;flags&gt;
 
 <b>DESCRIPTION</b>
     | This command merges all image processing steps.
@@ -51,6 +51,14 @@ There is a unique flag, `--noRemoveBackground`, for the extraction step. Removin
         Generate and save the image for each step. By default, no images are generated to save computational resources.
     --noRemoveBackGround=<u>NOREMOVEBACKGROUND</u>
         In the extraction step, the background of the image will not be turned to white.
+    --noExtractionImage=<u>NOEXTRACTIONIMAGE</u>
+        When specified, the image from the extraction step will not be saved. It only works when saveImage is specified.
+    --noRegistrationImage=<u>NOREGISTRATIONIMAGE</u>
+        When specified, the image from the registration step will not be saved. It only works when saveImage is specified.
+    --noGlobalGMMImage=<u>NOGLOBALGMMIMAGE</u>
+        When specified, the image from the global GMM step will not be saved. It only works when saveImage is specified.
+    --noLocalGMMImage=<u>NOLOCALGMMIMAGE</u>
+        When specified, the image from the local GMM step will not be saved. It only works when saveImage is specified.
 
 <b>NOTES</b>
     You can also use flags syntax for POSITIONAL ARGUMENTS
