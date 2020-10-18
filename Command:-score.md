@@ -58,6 +58,4 @@ Scoring strategies are described with detail in the [paper](https://dl.acm.org/d
         A float that makes all figures smaller than it zero in the score table to make way for sparse matrix generation. When omitted, the output table will not be turned to a sparse one.
     --noFlipping=<u>NOFLIPPING</u>
         By default, the program computes the orientation invariant score for each pairwise comparison. When specified, no flipping will take place and comparisons are based on the original orientation.
-    --silent=<u>SILENT</u>
-        No standard IO output, otherwise the scores will be printed. But note that when outputCSV is omitted, scores will be printed anyway.
 </pre>
