@@ -1,5 +1,9 @@
 Scoring strategies are described with detail in the [paper](https://dl.acm.org/doi/10.1145/974614.974636), outputting the hybrid score for each image pair. There are some facts worth knowing before use:
 
+* This program presumes that all input files' suffixes follow the same pattern, which users are able to specify as they like. The default suffixes match the `findPatterns` step output files. The input files are considered, all, as the concatenation of the `INPUTPREFIXES` and the suffixes.
+
+* Due to the use of Google's `fire`, it is advised that all flags are left to the back of the `INPUTPREFIXES`, especially the bools.
+
 * There are 2 modes directed by whether specifying the `--reference` argument. Providing `--reference` will determine the columns for the output score table. Otherwise scoring will be performed pairwise and may generate a huge table.
 
 * Global scoring uses `sklearn.metrics.normalized_mutual_info_score`. It should be fed with a sequence of samples, so the image pixels are reshaped to 1D, which keeps the spatial information as the registered pixels are bound to match each other across images. However, there is foreground/background problem, as the global step will never label all the foreground pixels. The paper fail to suggest how this problem should be approached, so we test these 3 conditions: 
@@ -37,6 +41,8 @@ Scoring strategies are described with detail in the [paper](https://dl.acm.org/d
         A series of file path to the input images separated by whitespace.
 
 <b>FLAGS</b>
+    --maskSuffix=<u>MASKSUFFIX</u>
+        The suffix for all input masks. The full path concatenates the inputPrefix and the maskSuffix.
     --globalLabelSuffix=<u>GLOBALSUFFIX</u>
         The suffix for all input global GMM label images. The full path concatenates the inputPrefix and the globalSuffix.
     --localLabelSuffix=<u>LOCALSUFFIX</u>
@@ -50,6 +56,8 @@ Scoring strategies are described with detail in the [paper](https://dl.acm.org/d
 -1. When omitted, pairwise comparison will be performed, and a matrix will be generated. The input should be like n0,n1,n2,...
     --zeroCutoff=<u>ZEROCUTOFF</u>
         A float that makes all figures smaller than it zero in the score table to make way for sparse matrix generation. When omitted, the output table will not be turned to a sparse one.
+    --noFlipping=<u>NOFLIPPING</u>
+        By default, the program computes the orientation invariant score for each pairwise comparison. When specified, no flipping will take place and comparisons are based on the original orientation.
     --silent=<u>SILENT</u>
         No standard IO output, otherwise the scores will be printed. But note that when outputCSV is omitted, scores will be printed anyway.
 </pre>
