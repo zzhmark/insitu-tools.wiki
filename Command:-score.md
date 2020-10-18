@@ -16,7 +16,7 @@ Scoring strategies are described with detail in the [paper](https://dl.acm.org/d
 * This is definitely the most computationally intensive step. To reduce storage consumption, the specification of `--zeroCutoff` will tell the program to make the score table a sparse matrix by treating all figures lower than `--zeroCutoff` as zero.
 
 ```
-> insituTools.py score -- --help
+> insituTools.py score --help
 ```
 <pre>
 <b>NAME</b>
