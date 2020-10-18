@@ -37,6 +37,12 @@ Scoring strategies are described with detail in the [paper](https://dl.acm.org/d
         A series of file path to the input images separated by whitespace.
 
 <b>FLAGS</b>
+    --globalSuffix=<u>GLOBALSUFFIX</u>
+        The suffix for all input global GMM label images. The full path concatenates the inputPrefix and the globalSuffix.
+    --localSuffix=<u>LOCALSUFFIX</u>
+        The suffix for all input local GMM label images. The full path concatenates the inputPrefix and the localSuffix.
+    --levelSuffix=<u>LEVELSUFFIX</u>
+        The suffix for all input local GMM levels files. The full path concatenates the inputPrefix and the levelSuffix.
     --outputCSV=<u>OUTPUTCSV</u>
         The path to the csv file to keep the score table. When omitted, no file will be generated.
     --reference=<u>REFERENCE</u>
