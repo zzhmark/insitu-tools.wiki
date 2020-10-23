@@ -20,14 +20,14 @@ Scoring strategies are described with detail in the [paper](https://dl.acm.org/d
 * This is definitely the most computationally intensive step. To reduce storage consumption, the specification of `--zeroCutoff` will tell the program to make the score table a sparse matrix by treating all figures lower than `--zeroCutoff` as zero.
 
 ```
-> insituTools.py score --help
+> insituTools score --help
 ```
 <pre>
 <b>NAME</b>
-    insituTools.py score - Give scores of processed image labels.
+    insituTools score - Give scores of processed image labels.
 
 <b>SYNOPSIS</b>
-    insituTools.py score &lt;flags&gt; [<u>INPUTPREFIXES</u>]...
+    insituTools score &lt;flags&gt; [<u>INPUTPREFIXES</u>]...
 
 <b>DESCRIPTION</b>
     | Comparison is done based on globalGMM and localGMM segmentation results.
