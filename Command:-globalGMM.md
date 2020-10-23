@@ -7,15 +7,15 @@ Also, this algorithm considers the signal intensity as darkness. When applied to
 Since the model parameters are randomly initiated, it is likely that the result doesn't converge. Don't worry about the inconsistency across different trials, because the random seed is set to 123.
 
 ```
-> insituTools.py globalGMM --help
+> insituTools globalGMM --help
 ```
 
 <pre>
 <b>NAME</b>
-    insituTools.py globalGMM - Global Gaussian mixture model fitting.
+    insituTools globalGMM - Global Gaussian mixture model fitting.
 
 <b>SYNOPSIS</b>
-    insituTools.py globalGMM <u>INPUTIMAGE</u> <u>INPUTMASK</u> <u>OUTPUTLABEL</u> <u>OUTPUTLEVELS</u> &lt;flags&gt;
+    insituTools globalGMM <u>INPUTIMAGE</u> <u>INPUTMASK</u> <u>OUTPUTLABEL</u> <u>OUTPUTLEVELS</u> &lt;flags&gt;
 
 <b>DESCRIPTION</b>
     | Apply the GMM decomposition globally to segment
