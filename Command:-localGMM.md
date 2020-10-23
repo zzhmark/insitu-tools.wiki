@@ -26,7 +26,7 @@ This step is potential to become a computationally intensive one.
 
 <b>POSITIONAL ARGUMENTS</b>
     <u><b>INPUTIMAGE</b></u>
-        The path to the input image， read as grayscale.
+        The path to the input image, read as grayscale.
     <u><b>INPUTLABEL</b></u>
         The path to the input global label file.
     <u><b>INPUTLEVELS</b></u>
