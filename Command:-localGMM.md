@@ -9,14 +9,14 @@ Since the model parameters are randomly initiated, it is likely that the result 
 This step is potential to become a computationally intensive one.
 
 ```
-> insituTools.py localGMM --help
+> insituTools localGMM --help
 ```
 <pre>
 <b>NAME</b>
-    insituTools.py localGMM - Local Gaussian mixture model fitting.
+    insituTools localGMM - Local Gaussian mixture model fitting.
 
 <b>SYNOPSIS</b>
-    insituTools.py localGMM <u>INPUTIMAGE</u> <u>INPUTLABEL</u> <u>INPUTLEVELS</u> <u>OUTPUTLABEL</u> <u>OUTPUTLEVELS</u> &lt;flags&gt;
+    insituTools localGMM <u>INPUTIMAGE</u> <u>INPUTLABEL</u> <u>INPUTLEVELS</u> <u>OUTPUTLABEL</u> <u>OUTPUTLEVELS</u> &lt;flags&gt;
 
 <b>DESCRIPTION</b>
     | Apply the GMM decomposition locally to further segment
