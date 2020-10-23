@@ -5,15 +5,15 @@ Some other operations are also performed in this step. Linear transformation of 
 To make it easier for users to tailor their own registration, all of these steps are designed as optional. This is due to the fact that some images may have already been preprocessed.
 
 ```
-> insituTools.py register --help
+> insituTools register --help
 ```
 
 <pre>
 <b>NAME</b>
-    insituTools.py register - Image and mask registration.
+    insituTools register - Image and mask registration.
 
 <b>SYNOPSIS</b>
-    insituTools.py register <u>INPUTIMAGE</u> <u>INPUTMASK</u> <u>OUTPUTIMAGE</u> <u>OUTPUTMASK</u> &lt;flags&gt;
+    insituTools register <u>INPUTIMAGE</u> <u>INPUTMASK</u> <u>OUTPUTIMAGE</u> <u>OUTPUTMASK</u> &lt;flags&gt;
 
 <b>DESCRIPTION</b>
     | Register the image so that its longest axis is horizontal.
