@@ -49,12 +49,12 @@ Scoring strategies are described with detail in the [paper](https://dl.acm.org/d
         The suffix for all input local GMM label images. The full path concatenates the inputPrefix and the localSuffix.
     --localLevelsSuffix=<u>LEVELSUFFIX</u>
         The suffix for all input local GMM levels files. The full path concatenates the inputPrefix and the levelSuffix.
-    --outputCSV=<u>OUTPUTCSV</u>
-        The path to the csv file to keep the score table. When omitted, no file will be generated.
+    --outputTablePath=<u>OUTPUTTABLEPATH</u>
+        The path to the table file, a csv or an npz, to keep the score table. When omitted, no file will be generated, and the result will be printed, in the form of matrix or sparse matrix.
     --reference=<u>REFERENCE</u>
         A list of integers that specify the indices of the input images to be treated as references, that is, the comparison will be performed between the reference group and non-reference group. The indices should range from 0 to n
 -1. When omitted, pairwise comparison will be performed, and a matrix will be generated. The input should be like n0,n1,n2,...
-    --zeroCutoff=<u>ZEROCUTOFF</u>
+    --sparseCutoff=<u>ZEROCUTOFF</u>
         A float that makes all figures smaller than it zero in the score table to make way for sparse matrix generation. When omitted, the output table will not be turned to a sparse one.
     --noFlipping=<u>NOFLIPPING</u>
         By default, the program computes the orientation invariant score for each pairwise comparison. When specified, no flipping will take place and comparisons are based on the original orientation.
