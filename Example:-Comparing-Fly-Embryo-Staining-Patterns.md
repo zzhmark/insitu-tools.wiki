@@ -24,9 +24,12 @@ $ OUTPUT_DIR=examples/output/step-by-step
 
 The first step is to extract the the foreground of the embryo based on differences in local standard deviation and remove the background of the image. Details are described in _[Command: extract](https://github.com/zzhmark/insitu-tools/wiki/Command:-extract)_.
 
-<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/data/DNaseII/7-8/insitu67049.bmp" alt="The Input Image" style="zoom:200%;" /> <br />
-
-<center>The Input Image: <b>insitu67049.bmp</b></center>
+<p align="center">
+<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/data/DNaseII/7-8/insitu67049.bmp" alt="The Input Image" style="zoom:200%;" />
+</p>
+<p align="center">
+The Input Image: <b>insitu67049.bmp</b>
+</p>
 
 Use the subcommand `extract` by specifying the path to the input image shown above and the output path of the foreground mask shown below. In this case no output image is generated because the image provided has already had a blank background. To change the behavior of the algorithm that computes the local standard deviation, you can specify the flags `--filterSize` for the size of the local region, and `--threshold` for the lowest standard deviation of the foreground.
 
@@ -38,9 +41,13 @@ $ insituTools extract \
 	--outputMask $OUTPUT_DIR/insitu67049_mask.bmp
 ```
 
-<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_mask.bmp" alt="The Foreground Mask" style="zoom:200%;" /> <br />
+<p align="center">
+<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_mask.bmp" alt="The Foreground Mask" style="zoom:200%;" />
+</p>
 
-<center>The Foreground Mask: <b>insitu67049_mask.bmp</b></center>
+<p align="center">
+The Foreground Mask: <b>insitu67049_mask.bmp</b>
+</p>
 
 The output is saved as a grayscale image that has values of either 0 or 255. The foreground value is 255. The image and the mask are both useful in the next step.
 
@@ -59,9 +66,13 @@ $ insituTools register \
 	--noRotation
 ```
 
-<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_registered.bmp" alt="The Registered Image" style="zoom:200%;" /> <br />
+<p align="center">
+<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_registered.bmp" alt="The Registered Image" style="zoom:200%;" />
+</p>
 
-<center>The Registered Image: <b>insitu67049_registered.bmp</b></center>
+<p align="center">
+The Registered Image: <b>insitu67049_registered.bmp</b>
+</p>
 
 As the provide images are already perfectly registered to the same orientation and assume identical images sizes, rotation and resizing are skipped, by specifying the `--noRotation` flag and omitting the `--targetSize` option.
 
@@ -82,9 +93,13 @@ $ insituTools globalGMM \
 	--outputImage $OUTPUT_DIR/insitu67049_global.bmp
 ```
 
-<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_global.bmp" alt="The Global Segmentation Result" style="zoom:200%;" /> <br />
+<p align="center">
+<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_global.bmp" alt="The Global Segmentation Result" style="zoom:200%;" />
+</p>
 
-<center>The Global Segmentation Result: <b>insitu67049_global.bmp</b></center>
+<p align="center">
+The Global Segmentation Result: <b>insitu67049_global.bmp</b>
+</p>
 
 The output image shows how the foreground pixels are clustered on the original image. The other outputs, the label and the levels, stores the labeling mask and the mean value of each cluster respectively. To reduce the computation complexity, the `--downSampleFactor` is specified as 5. Down sampling can also eliminate local noise and make the the shape of the extracted patterns simpler. As the results of down sampling is used also in the local fitting step, these effects is passed on hereafter.
 
@@ -104,9 +119,13 @@ $ insituTools localGMM \
 	--outputImage $OUTPUT_DIR/insitu67049_local.bmp
 ```
 
-<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_local.bmp" alt="The Local Segmentation Result" style="zoom:200%;" /> <br />
+<p align="center">
+<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_local.bmp" alt="The Local Segmentation Result" style="zoom:200%;" />
+</p>
 
-<center>The Local Segmentation Result: <b>insitu67049_local.bmp</b></center>
+<p align="center">
+The Local Segmentation Result: <b>insitu67049_local.bmp</b>
+</p>
 
 The output image shows how the foreground pixels are clustered on the original image. The local result is a further segmentation of the global one. Its output is also comparable to that of its counterpart.
 
