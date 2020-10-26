@@ -24,7 +24,7 @@ $ OUTPUT_DIR=examples/output/step-by-step
 
 The first step is to extract the the foreground of the embryo based on differences in local standard deviation and remove the background of the image. Details are described in _[Command: extract](https://github.com/zzhmark/insitu-tools/wiki/Command:-extract)_.
 
-<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/data/DNaseII/7-8/insitu67049.bmp" alt="The Input Image" style="zoom:200%;" />
+<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/data/DNaseII/7-8/insitu67049.bmp" alt="The Input Image" style="zoom:200%;" /> <br />
 
 <center>The Input Image: <b>insitu67049.bmp</b></center>
 
@@ -38,7 +38,7 @@ $ insituTools extract \
 	--outputMask $OUTPUT_DIR/insitu67049_mask.bmp
 ```
 
-<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_mask.bmp" alt="The Foreground Mask" style="zoom:200%;" />
+<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_mask.bmp" alt="The Foreground Mask" style="zoom:200%;" /> <br />
 
 <center>The Foreground Mask: <b>insitu67049_mask.bmp</b></center>
 
@@ -59,7 +59,7 @@ $ insituTools register \
 	--noRotation
 ```
 
-<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_registered.bmp" alt="The Registered Image" style="zoom:200%;" />
+<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_registered.bmp" alt="The Registered Image" style="zoom:200%;" /> <br />
 
 <center>The Registered Image: <b>insitu67049_registered.bmp</b></center>
 
@@ -82,7 +82,7 @@ $ insituTools globalGMM \
 	--outputImage $OUTPUT_DIR/insitu67049_global.bmp
 ```
 
-<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_global.bmp" alt="The Global Segmentation Result" style="zoom:200%;" />
+<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_global.bmp" alt="The Global Segmentation Result" style="zoom:200%;" /> <br />
 
 <center>The Global Segmentation Result: <b>insitu67049_global.bmp</b></center>
 
@@ -104,7 +104,7 @@ $ insituTools localGMM \
 	--outputImage $OUTPUT_DIR/insitu67049_local.bmp
 ```
 
-<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_local.bmp" alt="The Local Segmentation Result" style="zoom:200%;" />
+<img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_local.bmp" alt="The Local Segmentation Result" style="zoom:200%;" /> <br />
 
 <center>The Local Segmentation Result: <b>insitu67049_local.bmp</b></center>
 
