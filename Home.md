@@ -1,5 +1,7 @@
 `insituTools` is a CLI designed for processing _In situ_ mRNA expression images, based on the algorithm introduced by this [paper](https://dl.acm.org/doi/10.1145/974614.974636). It can detect similar staining patterns according to the signal intensity and shape from the samples and compare and give scores between images. There is another project that realize this algorithm in GUI, making it easy for users to check the actual performance with different parameters, while this one serves the purpose of largescale and non-graphical processing.
 
+![Flow chart](https://github.com/zzhmark/insitu-tools/blob/main/insituTools.png)
+
 # Usages
 
 There are 6 sub-commands:
