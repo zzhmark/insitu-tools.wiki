@@ -31,6 +31,7 @@ The first step is to extract the the foreground of the embryo based on differenc
 The Input Image: <b>insitu67049.bmp</b>
 </p>
 
+
 Use the subcommand `extract` by specifying the path to the input image shown above and the output path of the foreground mask shown below. In this case no output image is generated because the image provided has already had a blank background. To change the behavior of the algorithm that computes the local standard deviation, you can specify the flags `--filterSize` for the size of the local region, and `--threshold` for the lowest standard deviation of the foreground.
 
 
@@ -38,16 +39,18 @@ Use the subcommand `extract` by specifying the path to the input image shown abo
 ```bash
 $ insituTools extract \
 	--inputImage data/DNaseII/7-8/insitu67049.bmp \
-	--outputMask $OUTPUT_DIR/insitu67049_mask.bmp
+	--outputMask $OUTPUT_DIR/insitu67049_extract_mask.bmp
 ```
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_mask.bmp" alt="The Foreground Mask" style="zoom:200%;" />
 </p>
 
+
 <p align="center">
 The Foreground Mask: <b>insitu67049_mask.bmp</b>
 </p>
+
 
 The output is saved as a grayscale image that has values of either 0 or 255. The foreground value is 255. The image and the mask are both useful in the next step.
 
@@ -60,9 +63,9 @@ Registration is an assembly of a series of treatments--**color transforming**, *
 ``` bash
 $ insituTools register \
 	--inputImage data/DNaseII/7-9/insitu67049.bmp \
-	--inputMask $OUTPUT_DIR/insitu67049_mask.bmp \
-	--outputImage $OUTPUT_DIR/insitu67049_registered.bmp \
-	--outputMask $OUTPUT_DIR/insitu67049_mask_registered.bmp \
+	--inputMask $OUTPUT_DIR/insitu67049_extract_mask.bmp \
+	--outputImage $OUTPUT_DIR/insitu67049_register_image.bmp \
+	--outputMask $OUTPUT_DIR/insitu67049_register_mask.bmp \
 	--noRotation
 ```
 
@@ -70,9 +73,11 @@ $ insituTools register \
 <img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_registered.bmp" alt="The Registered Image" style="zoom:200%;" />
 </p>
 
+
 <p align="center">
 The Registered Image: <b>insitu67049_registered.bmp</b>
 </p>
+
 
 As the provide images are already perfectly registered to the same orientation and assume identical images sizes, rotation and resizing are skipped, by specifying the `--noRotation` flag and omitting the `--targetSize` option.
 
@@ -84,22 +89,24 @@ This step commits pixel segmentation based on grayscale, combining the gaussian 
 
 ```bash
 $ insituTools globalGMM \
-	--inputImage $OUTPUT_DIR/insitu67049_registered.bmp \
-	--inputMask $OUTPUT_DIR/insitu67049_mask_registered.bmp \
-	--outputMask $OUTPUT_DIR/insitu67049_mask_reduced.bmp \
-	--outputLabel $OUTPUT_DIR/insitu67049_label_global.bmp \
-	--outputLevels $OUTPUT_DIR/insitu67049_levels_global.txt \
+	--inputImage $OUTPUT_DIR/insitu67049_register_image.bmp \
+	--inputMask $OUTPUT_DIR/insitu67049_register_mask.bmp \
+	--outputMask $OUTPUT_DIR/insitu67049_mask.bmp \
+	--outputLabel $OUTPUT_DIR/insitu67049_globalGMM_label.bmp \
+	--outputLevels $OUTPUT_DIR/insitu67049_globalGMM_levels.txt \
 	--downSampleFactor 5 \
-	--outputImage $OUTPUT_DIR/insitu67049_global.bmp
+	--outputImage $OUTPUT_DIR/insitu67049_globalGMM_image.bmp
 ```
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_global.bmp" alt="The Global Segmentation Result" style="zoom:200%;" />
 </p>
 
+
 <p align="center">
 The Global Segmentation Result: <b>insitu67049_global.bmp</b>
 </p>
+
 
 The output image shows how the foreground pixels are clustered on the original image. The other outputs, the label and the levels, stores the labeling mask and the mean value of each cluster respectively. To reduce the computation complexity, the `--downSampleFactor` is specified as 5. Down sampling can also eliminate local noise and make the the shape of the extracted patterns simpler. As the results of down sampling is used also in the local fitting step, these effects is passed on hereafter.
 
@@ -111,21 +118,23 @@ This step commits pixel segmentation based on grayscale differences and location
 
 ```bash
 $ insituTools localGMM \
-	--inputImage $OUTPUT_DIR/insitu67049_registered.bmp \
-	--inputLabel $OUTPUT_DIR/insitu67049_label_global.bmp \
-	--inputLevels $OUTPUT_DIR/insitu67049_levels_global.txt \
-	--outputLabel $OUTPUT_DIR/insitu67049_label_local.bmp \
-	--outputLevels $OUTPUT_DIR/insitu67049_levels_local.txt \
-	--outputImage $OUTPUT_DIR/insitu67049_local.bmp
+	--inputImage $OUTPUT_DIR/insitu67049_register_image.bmp \
+	--inputLabel $OUTPUT_DIR/insitu67049_globalGMM_label.bmp \
+	--inputLevels $OUTPUT_DIR/insitu67049_globalGMM_levels.txt \
+	--outputLabel $OUTPUT_DIR/insitu67049_localGMM_label.bmp \
+	--outputLevels $OUTPUT_DIR/insitu67049_localGMM_levels.txt \
+	--outputImage $OUTPUT_DIR/insitu67049_localGMM_image.bmp
 ```
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/zzhmark/insitu-tools/main/examples/output/step-by-step/insitu67049_local.bmp" alt="The Local Segmentation Result" style="zoom:200%;" />
 </p>
 
+
 <p align="center">
 The Local Segmentation Result: <b>insitu67049_local.bmp</b>
 </p>
+
 
 The output image shows how the foreground pixels are clustered on the original image. The local result is a further segmentation of the global one. Its output is also comparable to that of its counterpart.
 
@@ -155,17 +164,17 @@ By default, without specifying the `--saveImage` flag, **no visualization will b
 
 In the all-in-one cases, output files are named in the same manner, combining a user-provided prefix and fixed unique suffixes for each. If omitted, the prefix will be inferred from the input image. The output files' suffixes are listed as follows:
 
-| Suffix                | Meaning                                               | Counterparts in Step-by-step  |
-| :-------------------- | ----------------------------------------------------- | ----------------------------- |
-| _extract_image.bmp    | The optional image output in the extraction step.     | Does not exist.               |
-| _register_image.bmp   | The compulsory image output in the registration step. | insitu67049_registered.bmp    |
-| _globalGMM_image.bmp  | The optional image output in the global fitting step. | insitu67049_label_global.bmp  |
-| _localGMM_image.bmp   | The optional image output in the local fitting step.  | insitu67049_label_local.bmp   |
-| _mask.bmp             | The mask generated in global fitting, down sampled.   | insitu67049_mask_reduced.bmp  |
-| _globalGMM_label.bmp  | The label mask output from global fitting.            | insitu67049_label_global.bmp  |
-| _localGMM_label.bmp   | The label mask output from local fitting.             | insitu67049_label_local.bmp   |
-| _globalGMM_levels.txt | The txt file storing levels for global fitting.       | insitu67049_levels_global.txt |
-| _localGMM_levels.txt  | The txt file storing levels for local fitting,.       | insitu67049_levels_local.txt  |
+| Suffix                | Meaning                                               |
+| :-------------------- | ----------------------------------------------------- |
+| _extract_image.bmp    | The optional image output in the extraction step.     |
+| _register_image.bmp   | The compulsory image output in the registration step. |
+| _globalGMM_image.bmp  | The optional image output in the global fitting step. |
+| _localGMM_image.bmp   | The optional image output in the local fitting step.  |
+| _mask.bmp             | The mask generated in global fitting, down sampled.   |
+| _globalGMM_label.bmp  | The label mask output from global fitting.            |
+| _localGMM_label.bmp   | The label mask output from local fitting.             |
+| _globalGMM_levels.txt | The txt file storing levels for global fitting.       |
+| _localGMM_levels.txt  | The txt file storing levels for local fitting,.       |
 
 
 
@@ -239,8 +248,8 @@ $ insituTools score \
 
 Here is the table:
 
-|                 | insitu67049             | insitu30437             | insitu53132             | insitu18855             | insitu53110             | insitu67016            | insitu64380             | insitu71591            |
-| --------------- | ----------------------- | ----------------------- | ----------------------- | ----------------------- | ----------------------- | ---------------------- | ----------------------- | ---------------------- |
+|                 | insitu67049  | insitu30437  | insitu53132  | insitu18855   | insitu53110  | insitu67016  | insitu64380  | insitu71591   |
+| --------------- | ------------ | ------------ | ------------ | ------------- | ------------ | ------------ | ------------ | ------------- |
 | **insitu67049** | 1\.0         | 0\.000151366 | 0\.000228792 | 5\.65501e\-16 | 0\.000158396 | 0\.000245068 | 0\.000139148 | 6\.67993e\-05 |
 | **insitu53132** | 0\.000386559 | 0\.001326342 | 1\.0         | 0\.000915977  | 0\.000463209 | 0\.000400790 | 0\.001014942 | 0\.001206908  |
 | **insitu53110** | 0\.000454506 | 0\.004760299 | 0\.001228414 | 0\.002611879  | 1\.0         | 0\.000855650 | 0\.004226262 | 0\.002992123  |
